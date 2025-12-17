@@ -21,4 +21,9 @@ public interface NursingPlanService {
      * @param dto
      */
     void add(NursingPlanDto dto);
+
+    /**
+     * 根据id查询护理计划
+     */
+    NursingPlanVo getById(Long id);
 }

@@ -41,4 +41,7 @@
         INSERT INTO nursing_plan(status, sort_no, plan_name, create_by, update_by, remark, create_time, update_time)
         VALUES (#{status}, #{sortNo}, #{planName}, #{createBy}, #{updateBy}, #{remark}, #{createTime}, #{updateTime});
     </insert>
+    <select id="getById" resultMap="NursingPlanMap">
+        select * from nursing_plan where id = #{id}
+    </select>
 </mapper>

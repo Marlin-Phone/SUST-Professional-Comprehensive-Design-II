@@ -14,4 +14,24 @@
         </foreach>
     </insert>
 
+    <resultMap id="BaseResultMap" type="com.zzyl.vo.NursingProjectPlanVo">
+        <id property="id" column="id"/>
+        <result property="planId" column="plan_id"/>
+        <result property="projectId" column="project_id"/>
+        <result property="executeTime" column="execute_time"/>
+        <result property="executeCycle" column="execute_cycle"/>
+        <result property="executeFrequency" column="execute_frequency"/>
+        <result column="create_by" property="createBy"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="project_name" property="projectName"/>
+    </resultMap>
+
+    <select id="getByPlanId" resultMap="BaseResultMap">
+        SELECT npp.*, np.name project_name from nursing_project_plan npp left join nursing_project np on npp.project_id = np.id
+        where plan_id = #{planId}
+    </select>
+
 </mapper>

@@ -11,6 +11,7 @@ import com.zzyl.mapper.NursingPlanMapper;
 import com.zzyl.mapper.NursingProjectPlanMapper;
 import com.zzyl.service.NursingPlanService;
 import com.zzyl.vo.NursingPlanVo;
+import com.zzyl.vo.NursingProjectPlanVo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -58,5 +59,21 @@ public class NursingPlanServiceImpl implements NursingPlanService {
         //类型转换
         List<NursingProjectPlan> nursingProjectPlans = BeanUtil.copyToList(dto.getProjectPlans(), NursingProjectPlan.class);
         nursingProjectPlanMapper.insertList(nursingProjectPlans);
+    }
+
+    /**
+     * 根据id查询护理计划
+     * @param id
+     */
+    @Override
+    public NursingPlanVo getById(Long id) {
+
+        NursingPlanVo nursingPlanVo = nursingPlanMapper.getById(id);
+
+        //根据护理计划查询护理项目列表
+        Long planId = nursingPlanVo.getId();
+        List<NursingProjectPlanVo> nursingProjectPlans = nursingProjectPlanMapper.getByPlanId(planId);
+        nursingPlanVo.setProjectPlans(nursingProjectPlans);
+        return nursingPlanVo;
     }
 }

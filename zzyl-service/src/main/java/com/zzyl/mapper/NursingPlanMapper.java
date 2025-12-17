@@ -11,4 +11,6 @@ public interface NursingPlanMapper {
     List<NursingPlanVo> listByPage(String name, Integer status);
 
     void insert(NursingPlan plan);
+
+    NursingPlanVo getById(Long id);
 }

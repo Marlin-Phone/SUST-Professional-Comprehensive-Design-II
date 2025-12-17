@@ -31,4 +31,9 @@ public class NursingPlanController {
         nursingPlanService.add(dto);
         return ResponseResult.success();
     }
+
+    @GetMapping("/plan/{id}")
+    public ResponseResult<NursingPlanVo> getNursingPlanById(@PathVariable Long id) {
+        return ResponseResult.success(nursingPlanService.getById(id));
+    }
 }
