@@ -2,13 +2,11 @@ package com.zzyl.controller;
 
 import com.zzyl.base.PageResponse;
 import com.zzyl.base.ResponseResult;
+import com.zzyl.dto.NursingPlanDto;
 import com.zzyl.service.NursingPlanService;
 import com.zzyl.vo.NursingPlanVo;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/nursing")
@@ -26,5 +24,11 @@ public class NursingPlanController {
             @RequestParam(required = false, defaultValue = "10") Integer pageSize) {
         PageResponse<NursingPlanVo> planVoPageResponse = nursingPlanService.listByPage(name, status, pageNum, pageSize);
         return ResponseResult.success(planVoPageResponse);
+    }
+
+    @PostMapping("/plan")
+    public ResponseResult addNursingPlan(@RequestBody NursingPlanDto dto) {
+        nursingPlanService.add(dto);
+        return ResponseResult.success();
     }
 }

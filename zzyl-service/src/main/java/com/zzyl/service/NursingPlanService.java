@@ -1,6 +1,7 @@
 package com.zzyl.service;
 
 import com.zzyl.base.PageResponse;
+import com.zzyl.dto.NursingPlanDto;
 import com.zzyl.vo.NursingPlanVo;
 
 public interface NursingPlanService {
@@ -14,4 +15,10 @@ public interface NursingPlanService {
      * @return
      */
     PageResponse<NursingPlanVo> listByPage(String name, Integer status, Integer pageNum, Integer pageSize);
+
+    /**
+     * 新增护理计划
+     * @param dto
+     */
+    void add(NursingPlanDto dto);
 }

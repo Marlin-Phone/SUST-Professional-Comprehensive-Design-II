@@ -1,9 +1,14 @@
 package com.zzyl.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.zzyl.base.PageResponse;
+import com.zzyl.dto.NursingPlanDto;
+import com.zzyl.entity.NursingPlan;
+import com.zzyl.entity.NursingProjectPlan;
 import com.zzyl.mapper.NursingPlanMapper;
+import com.zzyl.mapper.NursingProjectPlanMapper;
 import com.zzyl.service.NursingPlanService;
 import com.zzyl.vo.NursingPlanVo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,5 +39,24 @@ public class NursingPlanServiceImpl implements NursingPlanService {
         List<NursingPlanVo> list = nursingPlanMapper.listByPage(name, status);
         Page<NursingPlanVo> page = (Page<NursingPlanVo>) list;
         return PageResponse.of(page, NursingPlanVo.class);
+    }
+
+    @Autowired
+    private NursingProjectPlanMapper nursingProjectPlanMapper;
+
+    /**
+     * 新增护理计划
+     * @param dto
+     */
+    @Override
+    public void add(NursingPlanDto dto) {
+        NursingPlan plan = BeanUtil.toBean(dto, NursingPlan.class);
+        plan.setStatus(1);
+        nursingPlanMapper.insert(plan);
+        dto.getProjectPlans().forEach(v -> v.setPlanId(plan.getId()));
+        //批量新增
+        //类型转换
+        List<NursingProjectPlan> nursingProjectPlans = BeanUtil.copyToList(dto.getProjectPlans(), NursingProjectPlan.class);
+        nursingProjectPlanMapper.insertList(nursingProjectPlans);
     }
 }
