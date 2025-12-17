@@ -96,4 +96,15 @@ public class NursingPlanServiceImpl implements NursingPlanService {
         //修改护理计划
         nursingPlanMapper.update(plan);
     }
+
+    /**
+     * 删除护理计划
+     * @param id
+     */
+    @Override
+    public void deleteById(Long id) {
+        //删除之前的关系
+        nursingProjectPlanMapper.deleteByPlanId(id);
+        nursingPlanMapper.deleteById(id);
+    }
 }

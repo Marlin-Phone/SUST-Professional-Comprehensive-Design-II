@@ -42,4 +42,10 @@ public class NursingPlanController {
         nursingPlanService.update(dto);
         return ResponseResult.success();
     }
+
+    @DeleteMapping("/plan/{id}")
+    public ResponseResult deleteNursingPlan(@PathVariable Long id) {
+        nursingPlanService.deleteById(id);
+        return ResponseResult.success();
+    }
 }

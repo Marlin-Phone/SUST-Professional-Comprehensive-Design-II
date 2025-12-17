@@ -32,4 +32,10 @@ public interface NursingPlanService {
      * @param dto
      */
     void update(NursingPlanDto dto);
+
+    /**
+     * 删除护理计划
+     * @param id
+     */
+    void deleteById(Long id);
 }
