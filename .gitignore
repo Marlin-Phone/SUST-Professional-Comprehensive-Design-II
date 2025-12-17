@@ -57,10 +57,11 @@ webapp/WEB-INF/lib/      # 第三方依赖包（Maven/Gradle 会自动管理，�
 
 # 配置文件（本地环境配置不提交，用模板替代）
 *.properties        # 本地配置文件（如数据库连接、密钥，建议改成 *.properties.example 提交模板）
-*.yml
 *.yaml
 !*.properties.example  # 保留配置模板（必填，团队共享配置结构）
 !*.yml.example
+# 以下文件中包含了我的阿里云oss的敏感信息，因此放入.gitignore
+zzyl-web/src/main/resources/application.yml
 
 # 上传文件/静态资源缓存
 upload/             # 用户上传的文件（绝对不能提交）
