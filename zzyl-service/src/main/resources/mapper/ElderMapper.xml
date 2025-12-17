@@ -141,9 +141,6 @@
             <if test="idCardNo != null">
                 id_card_no = #{idCardNo,jdbcType=VARCHAR},
             </if>
-            <if test="age != null">
-                age = #{age,jdbcType=VARCHAR},
-            </if>
             <if test="sex != null">
                 sex = #{sex,jdbcType=VARCHAR},
             </if>
@@ -221,5 +218,15 @@
         where id_card_no = #{idCard,jdbcType=VARCHAR}
         and status != 0
     </select>
+    <select id="selectByIdCardAndStatus" resultType="com.zzyl.entity.Elder">
+        select
+        <include refid="Base_Column_List"/>
+        from elder
+        where id_card_no = #{idCardNo}
+        and status = #{status}
+    </select>
+    <!--    <select id="selectByIdCardAndStatus" resultType="com.zzyl.entity.Elder">-->
+<!--        select-->
+<!--    </select>-->
 
 </mapper>

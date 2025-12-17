@@ -2,13 +2,11 @@ package com.zzyl.controller;
 
 import com.zzyl.base.PageResponse;
 import com.zzyl.base.ResponseResult;
+import com.zzyl.dto.CheckInApplyDto;
 import com.zzyl.service.CheckInService;
 import com.zzyl.vo.CheckInPageQueryVo;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/check-in")
@@ -27,5 +25,11 @@ public class CheckInController {
     ) {
         PageResponse<CheckInPageQueryVo> response = checkInService.pageQuery(pageNum, pageSize, elderName, idCardNo);
         return ResponseResult.success(response);
+    }
+
+    @PostMapping("/apply")
+    public ResponseResult apply(@RequestBody CheckInApplyDto dto){
+        checkInService.apply(dto);
+        return ResponseResult.success();
     }
 }

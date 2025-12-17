@@ -75,5 +75,6 @@ public interface ElderMapper {
     @Update("UPDATE elder SET bed_number = null ,bed_id = null WHERE id = #{elderId}")
     void clearBedNum(Long elderId);
 
+    Elder selectByIdCardAndStatus(String idCardNo, int status);
 }
 

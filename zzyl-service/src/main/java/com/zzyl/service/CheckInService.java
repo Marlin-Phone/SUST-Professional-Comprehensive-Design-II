@@ -1,6 +1,7 @@
 package com.zzyl.service;
 
 import com.zzyl.base.PageResponse;
+import com.zzyl.dto.CheckInApplyDto;
 import com.zzyl.entity.CheckIn;
 import com.zzyl.vo.CheckInPageQueryVo;
 
@@ -21,4 +22,10 @@ public interface CheckInService {
      * @return
      */
     PageResponse<CheckInPageQueryVo> pageQuery(Integer pageNum, Integer pageSize, String elderName, String idCardNo);
+
+    /**
+     * 申请入住
+     * @param dto
+     */
+    void apply(CheckInApplyDto dto);
 }

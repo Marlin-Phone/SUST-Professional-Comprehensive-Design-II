@@ -41,5 +41,7 @@ public interface BedMapper {
      */
     Bed getBedById(Long id);
 
+    @Update("UPDATE bed SET bed_status = #{status} WHERE id = #{bedId}")
+    void updateBedStatusById(Long bedId, int status);
 }
 
