@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zzyl.mapper.CheckInMapper">
+    <insert id="insert" parameterType="com.zzyl.entity.CheckIn">
+        INSERT INTO check_in (check_in_code, title, elder_id, check_in_time, remark, applicat, dept_no, applicat_id, create_time, status, other_apply_info, update_time)
+        VALUES (#{checkInCode}, #{title}, #{elderId}, #{checkInTime}, #{remark}, #{applicat}, #{deptNo}, #{applicatId}, #{createTime}, #{status}, #{otherApplyInfo}, #{updateTime})
+    </insert>
+
+    <select id="selectById" parameterType="long" resultType="com.zzyl.entity.CheckIn">
+        SELECT * FROM check_in WHERE id = #{id}
+    </select>
+
+    <update id="update" parameterType="com.zzyl.entity.CheckIn">
+        UPDATE check_in
+        SET check_in_code = #{checkInCode}, title = #{title}, elder_id = #{elderId}, check_in_time = #{checkInTime},
+        remark = #{remark}, applicat = #{applicat}, dept_no = #{deptNo}, applicat_id = #{applicatId},
+        create_time = #{createTime}, status = #{status}, other_apply_info = #{otherApplyInfo},
+        update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM check_in WHERE id = #{id}
+    </delete>
+
+    <select id="selectByConditions" parameterType="map" resultType="com.zzyl.entity.CheckIn">
+        SELECT * FROM check_in
+        WHERE (elder_name LIKE CONCAT('%', #{elderName}, '%') OR #{elderName} IS NULL)
+        AND (id_card_no LIKE CONCAT('%', #{idCardNo}, '%') OR #{idCardNo} IS NULL)
+        LIMIT #{pageNum}, #{pageSize}
+    </select>
+    <select id="selectByPage" resultType="com.zzyl.vo.CheckInPageQueryVo">
+        select ci.id,e.name elder_name,e.id_card_no elder_id_card_no,
+        e.bed_number,cic.nursing_level_name,cic.check_in_start_time,cic.check_in_end_time,ci.applicat,ci.create_time
+        from check_in ci left join elder e on ci.elder_id = e.id
+        left join check_in_config cic on e.id = cic.elder_id
+        <where>
+            <if test="elderName != null and elderName != ''">
+                and e.name like concat('%', #{elderName}, '%')
+            </if>
+            <if test="idCardNo != null">
+                and e.id_card_no = #{idCardNo}
+            </if>
+        </where>
+        order by ci.create_time desc
+    </select>
+</mapper>
