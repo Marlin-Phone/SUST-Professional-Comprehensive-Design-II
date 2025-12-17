@@ -1,0 +1,85 @@
+# ========================== 基础编译产物（必选）==========================
+# Java 编译后的字节码文件
+*.class
+# 空文件夹标记（Git 不追踪空文件夹，无需提交）
+.DS_Store
+Thumbs.db
+
+# ========================== 项目构建工具（Maven/Gradle）==========================
+# Maven 产物
+target/          # 编译输出、打包文件（jar/war）都在这里
+**/target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+
+# Gradle 产物（如果用 Gradle 则保留，不用则删除）
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# ========================== IDE 配置（IDEA/Eclipse）==========================
+# IntelliJ IDEA（你原来的部分已包含，补充完整）
+.idea/
+*.iws
+*.iml
+*.ipr
+out/                # IDEA 编译输出目录
+!/.idea/codeStyles/  # 保留代码格式化配置（可选，团队统一时开启）
+!/.idea/inspectionProfiles/  # 保留代码检查配置（可选）
+
+# Eclipse
+.classpath
+.project
+.settings/
+bin/
+
+# VS Code（如果有人用 VS Code 开发）
+.vscode/
+*.code-workspace
+.factorypath
+
+# ========================== JavaWeb 特有文件 ==========================
+# 服务器相关
+tomcat/             # 本地 Tomcat 目录（如果项目内嵌 Tomcat 则保留）
+jetty/
+logs/               # 日志文件（你原来已写，保留）
+temp/               # 临时文件
+webapp/WEB-INF/classes/  # 编译后的 class 文件（如果是传统 Web 项目结构）
+webapp/WEB-INF/lib/      # 第三方依赖包（Maven/Gradle 会自动管理，无需提交）
+
+# 配置文件（本地环境配置不提交，用模板替代）
+*.properties        # 本地配置文件（如数据库连接、密钥，建议改成 *.properties.example 提交模板）
+*.yml
+*.yaml
+!*.properties.example  # 保留配置模板（必填，团队共享配置结构）
+!*.yml.example
+
+# 上传文件/静态资源缓存
+upload/             # 用户上传的文件（绝对不能提交）
+webapp/static/js/lib/  # 第三方 JS 库（如 jQuery，建议用 CDN 或通过包管理工具引入，无需提交）
+webapp/static/css/lib/
+webapp/static/img/cache/
+
+# ========================== 其他冗余文件 ==========================
+*.log               # 日志文件（补充后缀）
+*.tmp
+*.bak
+*.swp               # Vim 临时文件
+*~                  # 编辑器临时文件
+.env                # 环境变量文件
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 数据库脚本（本地测试数据不提交，保留脚本模板）
+sql/data/           # 测试数据 SQL
+!sql/schema/        # 保留表结构 SQL（可选，团队共享表结构时开启）
