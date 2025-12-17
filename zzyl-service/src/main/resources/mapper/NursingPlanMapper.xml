@@ -44,4 +44,13 @@
     <select id="getById" resultMap="NursingPlanMap">
         select * from nursing_plan where id = #{id}
     </select>
+    <update id="update" parameterType="com.zzyl.entity.NursingPlan">
+        UPDATE nursing_plan
+        SET plan_name   = #{planName},
+            update_time = #{updateTime},
+            update_by   = #{updateBy},
+            status= #{status},
+            sort_no= #{sortNo}
+        WHERE id = #{id}
+    </update>
 </mapper>

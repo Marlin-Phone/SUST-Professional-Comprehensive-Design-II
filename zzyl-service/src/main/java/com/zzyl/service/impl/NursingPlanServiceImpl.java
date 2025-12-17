@@ -76,4 +76,24 @@ public class NursingPlanServiceImpl implements NursingPlanService {
         nursingPlanVo.setProjectPlans(nursingProjectPlans);
         return nursingPlanVo;
     }
+
+    /**
+     * 修改护理计划
+     */
+    @Override
+    public void update(NursingPlanDto dto) {
+        NursingPlan plan = BeanUtil.toBean(dto, NursingPlan.class);
+        //删除之前的关系
+        nursingProjectPlanMapper.deleteByPlanId(dto.getId());
+
+        //重新批量添加
+        dto.getProjectPlans().forEach(v -> v.setPlanId(plan.getId()));
+        //批量新增
+        //类型转换
+        List<NursingProjectPlan> nursingProjectPlans = BeanUtil.copyToList(dto.getProjectPlans(), NursingProjectPlan.class);
+        nursingProjectPlanMapper.insertList(nursingProjectPlans);
+
+        //修改护理计划
+        nursingPlanMapper.update(plan);
+    }
 }

@@ -13,4 +13,6 @@ public interface NursingPlanMapper {
     void insert(NursingPlan plan);
 
     NursingPlanVo getById(Long id);
+
+    void update(NursingPlan plan);
 }
