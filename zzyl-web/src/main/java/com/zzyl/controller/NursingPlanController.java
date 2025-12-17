@@ -48,4 +48,10 @@ public class NursingPlanController {
         nursingPlanService.deleteById(id);
         return ResponseResult.success();
     }
+
+    @PutMapping("/{id}/status/{status}")
+    public ResponseResult enableOrDisable(@PathVariable Long id,@PathVariable Integer status) {
+        nursingPlanService.enableOrDisable(id, status);
+        return ResponseResult.success();
+    }
 }

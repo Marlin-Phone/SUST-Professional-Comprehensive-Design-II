@@ -38,4 +38,11 @@ public interface NursingPlanService {
      * @param id
      */
     void deleteById(Long id);
+
+    /**
+     * 启用或禁用
+     * @param id
+     * @param status
+     */
+    void enableOrDisable(Long id, Integer status);
 }

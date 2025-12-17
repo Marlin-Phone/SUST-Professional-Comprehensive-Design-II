@@ -53,4 +53,11 @@
             sort_no= #{sortNo}
         WHERE id = #{id}
     </update>
+    <update id="updateStatus">
+        UPDATE nursing_plan
+        SET status      = #{status},
+            update_time = #{updateTime},
+            update_by   = #{updateBy}
+        WHERE id = #{id}
+    </update>
 </mapper>

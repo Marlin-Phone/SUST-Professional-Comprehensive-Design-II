@@ -4,6 +4,7 @@ import com.zzyl.entity.NursingPlan;
 import com.zzyl.vo.NursingPlanVo;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
@@ -19,4 +20,11 @@ public interface NursingPlanMapper {
 
     @Delete("delete from nursing_plan where id = #{id}")
     void deleteById(Long id);
+
+    /**
+     * 启用或禁用护理计划
+     * @param id ID
+     * @param status 状态，0：禁用，1：启用
+     */
+    void updateStatus(@Param("id") Long id, @Param("status") Integer status);
 }

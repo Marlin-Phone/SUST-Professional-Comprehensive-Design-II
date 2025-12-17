@@ -107,4 +107,14 @@ public class NursingPlanServiceImpl implements NursingPlanService {
         nursingProjectPlanMapper.deleteByPlanId(id);
         nursingPlanMapper.deleteById(id);
     }
+
+    /**
+     * 启用或禁用
+     * @param id
+     * @param status
+     */
+    @Override
+    public void enableOrDisable(Long id, Integer status) {
+        nursingPlanMapper.updateStatus(id, status);
+    }
 }
