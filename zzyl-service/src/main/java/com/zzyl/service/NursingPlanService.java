@@ -1,0 +1,17 @@
+package com.zzyl.service;
+
+import com.zzyl.base.PageResponse;
+import com.zzyl.vo.NursingPlanVo;
+
+public interface NursingPlanService {
+
+    /**
+     * 分页条件查询
+     * @param name
+     * @param status
+     * @param pageNum
+     * @param pageSize
+     * @return
+     */
+    PageResponse<NursingPlanVo> listByPage(String name, Integer status, Integer pageNum, Integer pageSize);
+}

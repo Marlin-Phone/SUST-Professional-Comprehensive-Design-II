@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zzyl.mapper.NursingPlanMapper">
+
+    <resultMap id="NursingPlanMap" type="com.zzyl.vo.NursingPlanVo">
+        <id property="id" column="id"/>
+        <result property="planName" column="plan_name"/>
+        <result property="sortNo" column="sort_no"/>
+        <result column="status" property="status"/>
+        <result column="create_by" property="createBy"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="creator" property="creator"/>
+        <result column="lid" property="lid"/>
+        <result column="count" property="count"></result>
+    </resultMap>
+
+
+    <select id="listByPage" resultMap="NursingPlanMap">
+        SELECT np.id, np.status, np.sort_no, np.plan_name, np.create_by, np.update_by, np.remark, np.create_time,np.update_time
+        , su.real_name as creator,count(nl.id) count
+        FROM nursing_plan np
+        LEFT JOIN sys_user su ON np.create_by = su.id
+        left join nursing_level nl on np.id = nl.lplan_id
+        <where>
+            <if test="name != null and name != ''">
+                and np.plan_name like CONCAT('%',#{name},'%')
+            </if>
+            <if test="status != null">
+                and np.status = #{status}
+            </if>
+        </where>
+        group by np.id
+        ORDER BY np.sort_no, np.create_time DESC
+
+    </select>
+</mapper>
