@@ -117,4 +117,9 @@ public class NursingPlanServiceImpl implements NursingPlanService {
     public void enableOrDisable(Long id, Integer status) {
         nursingPlanMapper.updateStatus(id, status);
     }
+
+    @Override
+    public List<NursingPlanVo> getAllNursingPlan() {
+        return nursingPlanMapper.listAll();
+    }
 }

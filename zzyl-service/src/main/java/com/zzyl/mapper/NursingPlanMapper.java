@@ -4,6 +4,7 @@ import com.zzyl.entity.NursingPlan;
 import com.zzyl.vo.NursingPlanVo;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
@@ -27,4 +28,11 @@ public interface NursingPlanMapper {
      * @param status 状态，0：禁用，1：启用
      */
     void updateStatus(@Param("id") Long id, @Param("status") Integer status);
+
+    /**
+     * 查询所有护理计划
+     * @return
+     */
+    @Select("select * from nursing_plan")
+    List<NursingPlanVo> listAll();
 }

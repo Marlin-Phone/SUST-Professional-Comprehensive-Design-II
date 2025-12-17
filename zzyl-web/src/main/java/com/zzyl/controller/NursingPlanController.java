@@ -8,6 +8,8 @@ import com.zzyl.vo.NursingPlanVo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/nursing")
 public class NursingPlanController {
@@ -53,5 +55,10 @@ public class NursingPlanController {
     public ResponseResult enableOrDisable(@PathVariable Long id,@PathVariable Integer status) {
         nursingPlanService.enableOrDisable(id, status);
         return ResponseResult.success();
+    }
+
+    @GetMapping("/plan")
+    public ResponseResult<List<NursingPlanVo>> getAllNursingPlan() {
+        return ResponseResult.success(nursingPlanService.getAllNursingPlan());
     }
 }

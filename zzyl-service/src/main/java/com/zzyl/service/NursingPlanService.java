@@ -4,6 +4,8 @@ import com.zzyl.base.PageResponse;
 import com.zzyl.dto.NursingPlanDto;
 import com.zzyl.vo.NursingPlanVo;
 
+import java.util.List;
+
 public interface NursingPlanService {
 
     /**
@@ -45,4 +47,10 @@ public interface NursingPlanService {
      * @param status
      */
     void enableOrDisable(Long id, Integer status);
+
+    /**
+     * 查询所有护理计划
+     * @return
+     */
+    public List<NursingPlanVo> getAllNursingPlan();
 }
