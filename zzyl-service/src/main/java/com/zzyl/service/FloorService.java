@@ -56,4 +56,11 @@ public interface FloorService {
      * @return
      */
     List<FloorVo> selectAllByNur();
+
+    /**
+     * 查询楼层，房间，床位
+     * @param status
+     * @return
+     */
+    List<FloorVo> getRoomAndBedByBedStatus(Integer status);
 }

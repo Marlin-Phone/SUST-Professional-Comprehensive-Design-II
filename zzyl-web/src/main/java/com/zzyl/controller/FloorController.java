@@ -66,4 +66,8 @@ public class FloorController extends BaseController {
         return success(floorService.getAllWithRoomAndBed());
     }
 
+    @GetMapping("/getRoomAndBedByBedStatus/{status}")
+    public ResponseResult<List<FloorVo>> getRoomAndBedByBedStatus(@PathVariable Integer status){
+        return success(floorService.getRoomAndBedByBedStatus(status));
+    }
 }

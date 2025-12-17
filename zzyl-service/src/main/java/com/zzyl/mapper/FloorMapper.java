@@ -24,4 +24,5 @@ public interface FloorMapper {
 
     List<FloorVo> selectAllByNur();
 
+    List<FloorVo> getRoomAndBedByBedStatus(Integer status);
 }

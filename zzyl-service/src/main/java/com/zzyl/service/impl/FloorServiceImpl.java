@@ -89,5 +89,16 @@ public class FloorServiceImpl implements FloorService {
     public List<FloorVo> selectAllByNur() {
         return floorMapper.selectAllByNur();
     }
+
+    /**
+     * 查询楼层，房间，床位
+     *
+     * @param status
+     * @return
+     */
+    @Override
+    public List<FloorVo> getRoomAndBedByBedStatus(Integer status) {
+        return floorMapper.getRoomAndBedByBedStatus(status);
+    }
 }
 
