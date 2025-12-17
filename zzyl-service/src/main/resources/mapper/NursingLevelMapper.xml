@@ -14,6 +14,8 @@
         <result column="update_by" property="updateBy" />
         <result column="remark" property="remark" />
         <result column="update_time" property="updateTime" />
+        <result column="planName" property="planName"/>
+        <!-- planName and creator are not in table, they can be set by join or by service layer -->
     </resultMap>
 
     <sql id="Base_Column_List">
@@ -57,13 +59,34 @@
 
     <select id="selectByCondition" resultMap="BaseResultMap" parameterType="map">
         SELECT
-        <include refid="Base_Column_List" />
-        FROM nursing_level
+            nl.id,
+            nl.name,
+            nl.lplan_id,
+            nl.fee,
+            nl.status,
+            nl.description,
+            nl.create_time,
+            nl.create_by,
+            nl.update_by,
+            nl.remark,
+            nl.update_time,
+            np.plan_name AS planName,
+            su.real_name AS creator
+        FROM nursing_level nl
+        LEFT JOIN nursing_plan np ON nl.lplan_id = np.id
+        LEFT JOIN sys_user su ON nl.create_by = su.id
         WHERE 1=1
         <if test="name != null and name != ''">AND name LIKE CONCAT('%', #{name}, '%')</if>
-        <if test="status != null">AND status = #{status}</if>
+        <if test="status != null">AND nl.status = #{status}</if>
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM nursing_level
+        WHERE status = 1
         ORDER BY id DESC
     </select>
 
 </mapper>
-
