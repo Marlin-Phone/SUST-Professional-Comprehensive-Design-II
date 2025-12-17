@@ -3,6 +3,7 @@ package com.zzyl.service;
 import com.zzyl.base.PageResponse;
 import com.zzyl.dto.CheckInApplyDto;
 import com.zzyl.entity.CheckIn;
+import com.zzyl.vo.CheckInDetailVo;
 import com.zzyl.vo.CheckInPageQueryVo;
 
 import java.util.List;
@@ -28,4 +29,12 @@ public interface CheckInService {
      * @param dto
      */
     void apply(CheckInApplyDto dto);
+
+    /**
+     * 入住详情
+     *
+     * @param id 入住id
+     * @return 入住详情
+     */
+    CheckInDetailVo detail(Long id);
 }

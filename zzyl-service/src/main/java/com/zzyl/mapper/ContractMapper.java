@@ -5,6 +5,7 @@ package com.zzyl.mapper;
 
 import com.github.pagehelper.Page;
 import com.zzyl.entity.Contract;
+import com.zzyl.vo.CheckInContractVo;
 import com.zzyl.vo.ContractVo;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
@@ -72,5 +73,7 @@ public interface ContractMapper {
 
     List<ContractVo> listByMemberPhone(@Param("memberPhone") String memberPhone);
 
+    @Select("select * from contract where elder_id = #{elderId}")
+    CheckInContractVo selectByElder(Long elderId);
 }
 

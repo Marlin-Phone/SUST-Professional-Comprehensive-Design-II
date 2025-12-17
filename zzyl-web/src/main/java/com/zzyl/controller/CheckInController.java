@@ -4,6 +4,7 @@ import com.zzyl.base.PageResponse;
 import com.zzyl.base.ResponseResult;
 import com.zzyl.dto.CheckInApplyDto;
 import com.zzyl.service.CheckInService;
+import com.zzyl.vo.CheckInDetailVo;
 import com.zzyl.vo.CheckInPageQueryVo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -31,5 +32,10 @@ public class CheckInController {
     public ResponseResult apply(@RequestBody CheckInApplyDto dto){
         checkInService.apply(dto);
         return ResponseResult.success();
+    }
+
+    @GetMapping("/detail/{id}")
+    public ResponseResult<CheckInDetailVo> detail(@PathVariable Long id) {
+        return ResponseResult.success(checkInService.detail(id));
     }
 }

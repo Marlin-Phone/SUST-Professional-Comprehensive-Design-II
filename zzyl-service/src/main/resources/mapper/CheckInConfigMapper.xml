@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zzyl.mapper.CheckInConfigMapper">
+    <insert id="insert" parameterType="com.zzyl.entity.CheckInConfig">
+        INSERT INTO check_in_config (elder_id, check_in_code, check_in_start_time, check_in_end_time,
+                                     nursing_level_id, nursing_level_name, bed_number, cost_start_time,
+                                     cost_end_time, deposit_amount, nursing_cost, bed_cost, other_cost,
+                                     medical_insurance_payment, government_subsidy, create_time, update_time,
+                                     create_by, update_by, remark)
+        VALUES (#{elderId}, #{checkInCode}, #{checkInStartTime}, #{checkInEndTime},
+                #{nursingLevelId}, #{nursingLevelName}, #{bedNumber}, #{costStartTime},
+                #{costEndTime}, #{depositAmount}, #{nursingCost}, #{bedCost}, #{otherCost},
+                #{medicalInsurancePayment}, #{governmentSubsidy}, #{createTime}, #{updateTime},
+                #{createBy}, #{updateBy}, #{remark})
+    </insert>
+
+    <select id="selectById" parameterType="long" resultType="com.zzyl.entity.CheckInConfig">
+        SELECT * FROM check_in_config WHERE id = #{id}
+    </select>
+
+    <update id="update" parameterType="com.zzyl.entity.CheckInConfig">
+        UPDATE check_in_config
+        SET elder_id = #{elderId}, check_in_code = #{checkInCode}, check_in_start_time = #{checkInStartTime},
+            check_in_end_time = #{checkInEndTime}, nursing_level_id = #{nursingLevelId},
+            nursing_level_name = #{nursingLevelName}, bed_number = #{bedNumber},
+            cost_start_time = #{costStartTime}, cost_end_time = #{costEndTime},
+            deposit_amount = #{depositAmount}, nursing_cost = #{nursingCost},
+            bed_cost = #{bedCost}, other_cost = #{otherCost},
+            medical_insurance_payment = #{medicalInsurancePayment},
+            government_subsidy = #{governmentSubsidy}, create_time = #{createTime},
+            update_time = #{updateTime}, create_by = #{createBy}, update_by = #{updateBy},
+            remark = #{remark}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM check_in_config WHERE id = #{id}
+    </delete>
+
+    <select id="selectByConditions" parameterType="map" resultType="com.zzyl.entity.CheckInConfig">
+        SELECT * FROM check_in_config
+        WHERE (elder_id IN (SELECT id FROM elder WHERE name LIKE CONCAT('%', #{elderName}, '%')) OR #{elderName} IS NULL)
+            LIMIT #{pageNum}, #{pageSize}
+    </select>
+</mapper>

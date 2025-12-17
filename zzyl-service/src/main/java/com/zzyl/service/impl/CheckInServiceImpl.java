@@ -14,7 +14,7 @@ import com.zzyl.mapper.*;
 import com.zzyl.service.CheckInService;
 import com.zzyl.utils.CodeUtil;
 import com.zzyl.utils.UserThreadLocal;
-import com.zzyl.vo.CheckInPageQueryVo;
+import com.zzyl.vo.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
@@ -217,5 +217,36 @@ public class CheckInServiceImpl implements CheckInService {
 
         return elder;
 
+    }
+
+    /**
+     * 入住详情
+     * @param id 入住id
+     * @return 入住详情
+     */
+    @Override
+    public CheckInDetailVo detail(Long id) {
+
+        CheckInDetailVo vo = new CheckInDetailVo();
+
+        //查询入住信息
+        CheckIn checkIn = checkInMapper.selectById(id);
+
+        //查询老人
+        Elder elder = elderMapper.selectByPrimaryKey(checkIn.getElderId());
+        CheckInElderVo checkInElderVo = BeanUtil.toBean(elder, CheckInElderVo.class);
+        checkInElderVo.setOneInchPhoto(elder.getImage());
+        vo.setCheckInElderVo(checkInElderVo);
+
+        //查询入住配置
+        CheckInConfigVo checkInConfigVo = checkInConfigMapper.selectByElderId(checkIn.getElderId());
+        vo.setCheckInConfigVo(checkInConfigVo);
+
+        //合同信息
+        CheckInContractVo checkInContractVo = contractMapper.selectByElder(checkIn.getElderId());
+        vo.setCheckInContractVo(checkInContractVo);
+        //家属信息
+        vo.setElderFamilyVoList(JSONUtil.toList(checkIn.getOtherApplyInfo(), ElderFamilyVo.class));
+        return vo;
     }
 }
