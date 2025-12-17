@@ -78,8 +78,8 @@ public class ResponseResult<T> implements Serializable {
      *
      * @return 成功消息
      */
-    public static ResponseResult success() {
-        return ResponseResult.success("操作成功");
+    public static <T> ResponseResult<T> success() {
+        return new ResponseResult<>(HttpStatus.SUCCESS, "操作成功", null);
     }
 
     /**
@@ -87,8 +87,8 @@ public class ResponseResult<T> implements Serializable {
      *
      * @return 成功消息
      */
-    public static ResponseResult success(Object data) {
-        return ResponseResult.success("操作成功", data);
+    public static <T> ResponseResult<T> success(T data) {
+        return new ResponseResult<>(HttpStatus.SUCCESS, "操作成功", data);
     }
 
     /**
@@ -98,8 +98,8 @@ public class ResponseResult<T> implements Serializable {
      * @param data 数据对象
      * @return 成功消息
      */
-    public static ResponseResult success(String msg, Object data) {
-        return new ResponseResult(HttpStatus.SUCCESS, msg, data);
+    public static <T> ResponseResult<T> success(String msg, T data) {
+        return new ResponseResult<>(HttpStatus.SUCCESS, msg, data);
     }
 
     /**
@@ -107,8 +107,8 @@ public class ResponseResult<T> implements Serializable {
      *
      * @return
      */
-    public static ResponseResult error() {
-        return ResponseResult.error("操作失败");
+    public static <T> ResponseResult<T> error() {
+        return ResponseResult.<T>error("操作失败");
     }
 
     /**
@@ -117,8 +117,8 @@ public class ResponseResult<T> implements Serializable {
      * @param msg 返回内容
      * @return 警告消息
      */
-    public static ResponseResult error(String msg) {
-        return ResponseResult.error(msg, null);
+    public static <T> ResponseResult<T> error(String msg) {
+        return ResponseResult.<T>error(msg, null);
     }
 
     /**
@@ -128,8 +128,8 @@ public class ResponseResult<T> implements Serializable {
      * @param data 数据对象
      * @return 警告消息
      */
-    public static ResponseResult error(String msg, Object data) {
-        return new ResponseResult(HttpStatus.ERROR, msg, data);
+    public static <T> ResponseResult<T> error(String msg, T data) {
+        return new ResponseResult<>(HttpStatus.ERROR, msg, data);
     }
 
 
@@ -140,8 +140,8 @@ public class ResponseResult<T> implements Serializable {
      * @param code 返回的错误码
      * @return 警告消息
      */
-    public static ResponseResult error(Integer code ,String msg) {
-        return new ResponseResult(code, msg, null);
+    public static <T> ResponseResult<T> error(Integer code ,String msg) {
+        return new ResponseResult<>(code, msg, null);
     }
 
 
@@ -152,6 +152,6 @@ public class ResponseResult<T> implements Serializable {
      * @return 警告消息
      */
     public static ResponseResult<Object> error(BasicEnum basicEnum) {
-        return new ResponseResult(basicEnum.getCode(), basicEnum.getMsg(), null);
+        return new ResponseResult<>(basicEnum.getCode(), basicEnum.getMsg(), null);
     }
 }

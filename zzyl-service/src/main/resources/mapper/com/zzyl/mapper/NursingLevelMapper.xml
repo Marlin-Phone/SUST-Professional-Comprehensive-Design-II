@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zzyl.mapper.NursingLevelMapper">
+
+    <resultMap id="BaseResultMap" type="com.zzyl.vo.NursingLevelVo">
+        <id column="id" property="id" />
+        <result column="name" property="name" />
+        <result column="lplan_id" property="planId" />
+        <result column="fee" property="fee" />
+        <result column="status" property="status" />
+        <result column="description" property="description" />
+        <result column="create_time" property="createTime" />
+        <result column="create_by" property="createBy" />
+        <result column="update_by" property="updateBy" />
+        <result column="remark" property="remark" />
+        <result column="update_time" property="updateTime" />
+        <!-- planName and creator are not in table, they can be set by join or by service layer -->
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, name, lplan_id, fee, status, description, create_time, create_by, update_by, remark, update_time
+    </sql>
+
+    <insert id="insert" parameterType="com.zzyl.vo.NursingLevelVo">
+        INSERT INTO nursing_level (name, lplan_id, fee, status, description, create_time, create_by, update_by, remark, update_time)
+        VALUES (#{name}, #{planId}, #{fee}, #{status}, #{description}, #{createTime}, #{createBy}, #{updateBy}, #{remark}, #{updateTime})
+    </insert>
+
+    <select id="selectById" parameterType="long" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM nursing_level
+        WHERE id = #{id}
+    </select>
+
+    <update id="update" parameterType="com.zzyl.vo.NursingLevelVo">
+        UPDATE nursing_level
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="planId != null">lplan_id = #{planId},</if>
+            <if test="fee != null">fee = #{fee},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM nursing_level WHERE id = #{id}
+    </delete>
+
+    <update id="updateStatusById" parameterType="map">
+        UPDATE nursing_level SET status = #{status} WHERE id = #{id}
+    </update>
+
+    <select id="selectByCondition" resultMap="BaseResultMap" parameterType="map">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM nursing_level
+        WHERE 1=1
+        <if test="name != null and name != ''">AND name LIKE CONCAT('%', #{name}, '%')</if>
+        <if test="status != null">AND status = #{status}</if>
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM nursing_level
+        WHERE status = 1
+        ORDER BY id DESC
+    </select>
+
+</mapper>

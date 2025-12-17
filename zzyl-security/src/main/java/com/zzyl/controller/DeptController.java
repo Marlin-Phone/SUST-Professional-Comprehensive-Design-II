@@ -32,7 +32,7 @@ public class DeptController {
     /**
      *  保存部门
      * @param deptDto 部门DTO对象
-     * @return Boolean
+     * @return Boolean 操作是否成功
      */
     @PutMapping
     @ApiOperation(value = "部门添加",notes = "部门添加")
@@ -44,7 +44,7 @@ public class DeptController {
             "deptDto.remark",
             "deptDto.sortNo",
             "deptDto.parentDeptNo"})
-    public ResponseResult<DeptVo> createDept(@RequestBody DeptDto deptDto) {
+    public ResponseResult<Boolean> createDept(@RequestBody DeptDto deptDto) {
         return ResponseResult.success(deptService.createDept(deptDto));
     }
 
@@ -70,11 +70,13 @@ public class DeptController {
 
     /**
      * 删除部门
+     * @param deptId 部门编号
+     * @return Boolean 删除是否成功
      */
     @ApiOperation("删除部门")
     @DeleteMapping("/{deptId}")
-    public ResponseResult remove(@PathVariable String deptId) {
-        return ResponseResult.success(deptService.deleteDeptById(deptId));
+    public ResponseResult<Boolean> remove(@PathVariable String deptId) {
+        return ResponseResult.success(deptService.deleteDeptById(deptId) > 0);
     }
 
     /***
@@ -93,7 +95,8 @@ public class DeptController {
 
     /**
      *  组织部门树形
-     * @return
+     * @param deptDto 查询条件
+     * @return TreeVo 树形结构
      */
     @PostMapping("/tree")
     @ApiOperation(value = "部门树形",notes = "部门树形")
