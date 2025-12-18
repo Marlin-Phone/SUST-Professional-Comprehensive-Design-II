@@ -34,5 +34,5 @@ public class NursingProjectVo extends BaseVo {
     private Integer status;
 
     @ApiModelProperty(value = "护理项目绑到计划的个数")
-    private Integer count;
+    private Integer count = 0;
 }
