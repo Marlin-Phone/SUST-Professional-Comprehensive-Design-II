@@ -20,7 +20,15 @@
 - Redis的`port`和`password`和自己配置的对应。
 - 在阿里云OSS中创建一个自己的bucket并获得`AccessKeyId`和`AccessKeyValue`和`bucketName`和`endpoint`替换掉原来的四项。将权限设置为公共读。
 
-以上内容配置完毕后可以尝试启动项目。
+将MySQL数据表创建完毕并插入数据。
+在数据库控制台中执行以下语句：  
+
+```sql
+# 开发环境暂时打开，生产环境应该关闭它
+set global sql_mode=(select replace(@@sql_mode,'ONLY_FULL_GROUP_BY',''));
+```
+
+以上内容配置完毕后可以尝试进入项目（http://localhost:9090）。
 
 ---
 
