@@ -27,6 +27,12 @@ public interface NursingProjectMapper {
      */
     NursingProjectVo selectById(Long id);
 
+    /**
+     * 更新护理项目
+     * @param nursingProject
+     */
+    void update(NursingProject nursingProject);
+
     @Select("select * from nursing_project")
     List<NursingProjectVo> selectAll();
 

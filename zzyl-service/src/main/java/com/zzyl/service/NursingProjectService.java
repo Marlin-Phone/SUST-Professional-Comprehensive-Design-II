@@ -34,6 +34,13 @@ public interface NursingProjectService {
     NursingProjectVo getById(Long id);
 
     /**
+     * 更新护理项目信息
+     *
+     * @param nursingProjectDTO 护理项目数据传输对象
+     */
+    void update(NursingProjectDto nursingProjectDTO);
+
+    /**
      * 查询所有护理项目
      * @return
      */

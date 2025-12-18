@@ -61,6 +61,13 @@ public class NursingProjectServiceImpl implements NursingProjectService {
     }
 
     @Override
+    public void update(NursingProjectDto nursingProjectDTO) {
+        NursingProject nursingProject = new NursingProject();
+        BeanUtils.copyProperties(nursingProjectDTO, nursingProject);
+        nursingProjectMapper.update(nursingProject);
+    }
+
+    @Override
     public List<NursingProjectVo> selectAll() {
         return nursingProjectMapper.selectAll();
     }

@@ -41,6 +41,21 @@
                 #{updateBy}, #{remark}, #{createTime}, #{updateTime})
     </insert>
 
+    <update id="update">
+        update nursing_project
+        set name                = #{name},
+            order_no            = #{orderNo},
+            unit                = #{unit},
+            price               = #{price},
+            image               = #{image},
+            nursing_requirement = #{nursingRequirement},
+            status              = #{status},
+            update_by           = #{updateBy},
+            remark              = #{remark},
+            update_time         = #{updateTime}
+        where id = #{id}
+    </update>
+
     <select id="selectById" resultMap="nursingProjectResultMap">
         select *
         from nursing_project

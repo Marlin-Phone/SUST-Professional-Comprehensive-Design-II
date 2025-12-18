@@ -52,6 +52,18 @@ public class NursingProjectController {
         return ResponseResult.success(nursingProjectVO);
     }
 
+    /**
+     * 更新护理项目信息
+     *
+     * @param nursingProjectDTO 护理项目数据传输对象
+     * @return 操作结果
+     */
+    @PutMapping
+    public ResponseResult update(@RequestBody NursingProjectDto nursingProjectDTO) {
+        nursingProjectService.update(nursingProjectDTO);
+        return ResponseResult.success();
+    }
+
     @GetMapping("/all")
     public ResponseResult<List<NursingProjectVo>> getAll(){
         return success(nursingProjectService.selectAll());
