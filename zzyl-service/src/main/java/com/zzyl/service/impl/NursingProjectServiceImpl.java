@@ -68,6 +68,11 @@ public class NursingProjectServiceImpl implements NursingProjectService {
     }
 
     @Override
+    public void enableOrDisable(Long id, Integer status) {
+        nursingProjectMapper.updateStatus(id, status);
+    }
+
+    @Override
     public List<NursingProjectVo> selectAll() {
         return nursingProjectMapper.selectAll();
     }

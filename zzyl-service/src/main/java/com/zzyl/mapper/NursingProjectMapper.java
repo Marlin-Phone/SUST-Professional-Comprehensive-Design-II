@@ -3,6 +3,7 @@ package com.zzyl.mapper;
 import com.zzyl.entity.NursingProject;
 import com.zzyl.vo.NursingProjectVo;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
@@ -32,6 +33,14 @@ public interface NursingProjectMapper {
      * @param nursingProject
      */
     void update(NursingProject nursingProject);
+
+    /**
+     * 启用和禁用护理项目
+     * @param id
+     * @param status
+     * @return
+     */
+    void updateStatus(@Param("id") Long id, @Param("status")Integer status);
 
     @Select("select * from nursing_project")
     List<NursingProjectVo> selectAll();

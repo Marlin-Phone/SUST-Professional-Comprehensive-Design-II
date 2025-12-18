@@ -41,6 +41,13 @@ public interface NursingProjectService {
     void update(NursingProjectDto nursingProjectDTO);
 
     /**
+     * 启用或禁用
+     * @param id ID
+     * @param status 状态
+     */
+    void enableOrDisable(Long id, Integer status);
+
+    /**
      * 查询所有护理项目
      * @return
      */

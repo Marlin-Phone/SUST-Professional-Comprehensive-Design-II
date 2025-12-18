@@ -64,6 +64,14 @@ public class NursingProjectController {
         return ResponseResult.success();
     }
 
+    @PutMapping("/{id}/status/{status}")
+    public ResponseResult enableOrDisable(
+            @PathVariable Long id,
+            @PathVariable Integer status) {
+        nursingProjectService.enableOrDisable(id, status);
+        return ResponseResult.success();
+    }
+
     @GetMapping("/all")
     public ResponseResult<List<NursingProjectVo>> getAll(){
         return success(nursingProjectService.selectAll());

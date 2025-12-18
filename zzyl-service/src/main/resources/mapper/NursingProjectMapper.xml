@@ -56,6 +56,12 @@
         where id = #{id}
     </update>
 
+    <update id="updateStatus">
+        UPDATE nursing_project
+        SET status = #{status}
+        WHERE id = #{id}
+    </update>
+
     <select id="selectById" resultMap="nursingProjectResultMap">
         select *
         from nursing_project
