@@ -2,13 +2,11 @@ package com.zzyl.controller;
 
 import com.zzyl.base.PageResponse;
 import com.zzyl.base.ResponseResult;
+import com.zzyl.dto.NursingProjectDto;
 import com.zzyl.service.NursingProjectService;
 import com.zzyl.vo.NursingProjectVo;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -29,6 +27,18 @@ public class NursingProjectController {
             @RequestParam(value = "pageSize",defaultValue = "10")Integer pageSize
     ){
         return success(nursingProjectService.getByPage(name,status,pageNum,pageSize));
+    }
+
+    /**
+     * 新增护理项目
+     * @param nursingProjectDTO 护理项目数据传输对象
+     * @return 操作结果
+     */
+    @PostMapping
+    public ResponseResult add(
+            @RequestBody NursingProjectDto nursingProjectDTO) {
+        nursingProjectService.add(nursingProjectDTO);
+        return ResponseResult.success();
     }
 
     @GetMapping("/all")
