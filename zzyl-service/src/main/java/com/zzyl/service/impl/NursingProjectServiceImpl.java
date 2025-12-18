@@ -50,6 +50,16 @@ public class NursingProjectServiceImpl implements NursingProjectService {
         nursingProjectMapper.insert(nursingProject);
     }
 
+    /**
+     * 根据ID查询护理项目
+     * @param id
+     * @return
+     */
+    @Override
+    public NursingProjectVo getById(Long id) {
+        return nursingProjectMapper.selectById(id);
+    }
+
     @Override
     public List<NursingProjectVo> selectAll() {
         return nursingProjectMapper.selectAll();

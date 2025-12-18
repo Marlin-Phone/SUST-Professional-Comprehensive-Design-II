@@ -40,4 +40,10 @@
         values (#{name}, #{orderNo}, #{unit}, #{price}, #{image}, #{nursingRequirement}, #{status}, #{createBy},
                 #{updateBy}, #{remark}, #{createTime}, #{updateTime})
     </insert>
+
+    <select id="selectById" resultMap="nursingProjectResultMap">
+        select *
+        from nursing_project
+        where id = #{id}
+    </select>
 </mapper>

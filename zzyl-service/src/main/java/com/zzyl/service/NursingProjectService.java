@@ -26,6 +26,14 @@ public interface NursingProjectService {
     void add(NursingProjectDto nursingProjectDTO);
 
     /**
+     * 根据编号查询护理项目信息
+     *
+     * @param id 护理项目编号
+     * @return 护理项目信息
+     */
+    NursingProjectVo getById(Long id);
+
+    /**
      * 查询所有护理项目
      * @return
      */

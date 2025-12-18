@@ -20,7 +20,12 @@ public interface NursingProjectMapper {
      */
     int insert(NursingProject nursingProject);
 
-
+    /**
+     * 根据id查询护理项目
+     * @param id
+     * @return
+     */
+    NursingProjectVo selectById(Long id);
 
     @Select("select * from nursing_project")
     List<NursingProjectVo> selectAll();

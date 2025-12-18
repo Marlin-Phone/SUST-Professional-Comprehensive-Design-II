@@ -41,6 +41,17 @@ public class NursingProjectController {
         return ResponseResult.success();
     }
 
+    /**
+     * 根据编号查询护理项目信息
+     * @param id 护理项目编号
+     * @return 护理项目信息
+     */
+    @GetMapping("/{id}")
+    public ResponseResult<NursingProjectVo> getById(@PathVariable("id") Long id) {
+        NursingProjectVo nursingProjectVO = nursingProjectService.getById(id);
+        return ResponseResult.success(nursingProjectVO);
+    }
+
     @GetMapping("/all")
     public ResponseResult<List<NursingProjectVo>> getAll(){
         return success(nursingProjectService.selectAll());
