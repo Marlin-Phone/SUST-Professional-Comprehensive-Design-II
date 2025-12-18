@@ -72,6 +72,23 @@ public class NursingProjectController {
         return ResponseResult.success();
     }
 
+    /**
+     * 删除护理项目信息
+     *
+     * @param id 护理项目编号
+     * @return 操作结果
+     */
+    @DeleteMapping("/{id}")
+    public ResponseResult deleteById(
+            @PathVariable("id") Long id) {
+        NursingProjectVo nursingProjectVO = nursingProjectService.getById(id);
+        if (nursingProjectVO == null) {
+            return ResponseResult.error();
+        }
+        nursingProjectService.deleteById(id);
+        return ResponseResult.success();
+    }
+
     @GetMapping("/all")
     public ResponseResult<List<NursingProjectVo>> getAll(){
         return success(nursingProjectService.selectAll());

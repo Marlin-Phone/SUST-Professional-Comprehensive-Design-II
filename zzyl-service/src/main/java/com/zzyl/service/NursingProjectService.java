@@ -48,6 +48,13 @@ public interface NursingProjectService {
     void enableOrDisable(Long id, Integer status);
 
     /**
+     * 删除护理项目信息
+     *
+     * @param id 护理项目编号
+     */
+    void deleteById(Long id);
+
+    /**
      * 查询所有护理项目
      * @return
      */

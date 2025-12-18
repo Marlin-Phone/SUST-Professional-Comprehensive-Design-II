@@ -42,6 +42,13 @@ public interface NursingProjectMapper {
      */
     void updateStatus(@Param("id") Long id, @Param("status")Integer status);
 
+    /**
+     * 删除护理项目
+     * @param id
+     * @return
+     */
+    void deleteById(Long id);
+
     @Select("select * from nursing_project")
     List<NursingProjectVo> selectAll();
 

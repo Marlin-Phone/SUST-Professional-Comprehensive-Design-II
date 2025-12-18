@@ -62,6 +62,12 @@
         WHERE id = #{id}
     </update>
 
+    <delete id="deleteById">
+        delete
+        from nursing_project
+        where id = #{id}
+    </delete>
+
     <select id="selectById" resultMap="nursingProjectResultMap">
         select *
         from nursing_project

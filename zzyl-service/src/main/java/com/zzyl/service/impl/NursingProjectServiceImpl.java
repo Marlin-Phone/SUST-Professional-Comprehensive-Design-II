@@ -73,6 +73,11 @@ public class NursingProjectServiceImpl implements NursingProjectService {
     }
 
     @Override
+    public void deleteById(Long id) {
+        nursingProjectMapper.deleteById(id);
+    }
+
+    @Override
     public List<NursingProjectVo> selectAll() {
         return nursingProjectMapper.selectAll();
     }
