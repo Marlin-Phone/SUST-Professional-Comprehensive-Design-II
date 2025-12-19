@@ -15,6 +15,8 @@ import com.zzyl.utils.JwtUtil;
 import com.zzyl.utils.ObjectUtil;
 import com.zzyl.utils.StringUtils;
 import com.zzyl.vo.LoginVo;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -28,6 +30,8 @@ import java.util.Map;
  */
 @Service
 public class MemberServiceImpl implements MemberService {
+
+    private static final Logger logger = LoggerFactory.getLogger(MemberServiceImpl.class);
 
     // 构造器注入
     private final WechatService wechatService;
@@ -69,10 +73,20 @@ public class MemberServiceImpl implements MemberService {
             member.setOpenId(openId);
         }
 
-        // 4. 调用微信接口获取用户绑定的手机号
-        String phone = wechatService.getPhone(userLoginRequestDto.getPhoneCode());
+        // 4. 调用微信接口获取用户绑定的手机号（如果前端提供phoneCode）
+        String phone = null;
+        if (userLoginRequestDto != null && StringUtils.isNotBlank(userLoginRequestDto.getPhoneCode())) {
+            try {
+                phone = wechatService.getPhone(userLoginRequestDto.getPhoneCode());
+            } catch (RuntimeException ex) {
+                // 不让整个登录失败，仅记录警告；前端未传或 code 无效时可继续使用无手机号的用户
+                logger.warn("获取手机号失败，继续登录流程。原因: {}", ex.getMessage());
+            }
+        } else {
+            logger.info("phoneCode 未提供，跳过获取手机号步骤。");
+        }
 
-        // 5. 保存或更新用户信息
+        // 5. 保存或更新用户信息（phone 可能为 null）
         saveOrUpdate(member, phone);
 
         // 6. 生成JWT Token并构造返回结果
@@ -89,6 +103,8 @@ public class MemberServiceImpl implements MemberService {
         LoginVo loginVo = new LoginVo();
         loginVo.setToken(token);
         loginVo.setNickName(member.getName());
+        // 标注手机号是否存在（可选字段，前端可用来提示）
+        // loginVo.setPhonePresent(phone != null);
         return loginVo;
     }
 
@@ -115,9 +131,11 @@ public class MemberServiceImpl implements MemberService {
     }
 
     private void saveOrUpdate(Member member, String phone) {
-        // 1. 若手机号有变化，更新手机号
-        if (member.getPhone() == null || !phone.equals(member.getPhone())) {
-            member.setPhone(phone);
+        // 1. 若手机号有变化且非空，更新手机号
+        if (phone != null) {
+            if (member.getPhone() == null || !phone.equals(member.getPhone())) {
+                member.setPhone(phone);
+            }
         }
 
         // 2. 若用户已存在（有ID），执行更新
@@ -127,11 +145,22 @@ public class MemberServiceImpl implements MemberService {
         }
 
         // 3. 若用户不存在，生成昵称并执行新增
-        String phoneSuffix = StringUtils.length(phone) >= 11 ? StringUtils.substring(phone, 7) : phone;
+        String phoneSuffix;
+        if (phone != null && StringUtils.length(phone) >= 4) {
+            phoneSuffix = StringUtils.substring(phone, StringUtils.length(phone) - 4);
+        } else {
+            // 不可用手机号时使用随机4位数作为后缀，避免使用null导致异常
+            int rand = (int) (Math.random() * 9000) + 1000;
+            phoneSuffix = String.valueOf(rand);
+        }
         String nickName = DEFAULT_NICKNAME_PREFIX.get((int) (Math.random() * DEFAULT_NICKNAME_PREFIX.size()))
                 + phoneSuffix;
         member.setName(nickName);
 
+        // 保证数据库非空约束：如果 phone 为 null，插入时用空字符串代替
+        if (phone == null) {
+            member.setPhone("");
+        }
         memberMapper.insert(member);
     }
 }
