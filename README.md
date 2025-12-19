@@ -4,31 +4,45 @@
 
 该说明只是大体总结需要配置的地方，详细环境需结合 day01-环境搭建-讲义 进行配置。
 
-环境配置：
+## 环境配置：
 
 基础软件准备
 
 - JDK11（我使用的是JDK17可行，JDK23不可行）
 - MySQL8
 - Redis >= 3.0
-    - 在config中配置密码后启动。
+    - 在config中配置密码后启动。注意：运行项目的**全程不能关闭**Redis服务。
 - Maven >= 3.3
 - Nginx 启动
 
-配置文件：`zzyl-web/src/main/resources/application.yml`
+配置文件：`zzyl-web/src/main/resources/application.yml`，**本仓库中不含该文件，需要自行创建并配置**。
 - 数据源（MySQL）配置`username`和`password`与自己的数据库账号密码对应。
 - Redis的`port`和`password`和自己配置的对应。
-- 在阿里云OSS中创建一个自己的bucket并获得`AccessKeyId`和`AccessKeyValue`和`bucketName`和`endpoint`替换掉原来的四项。将权限设置为公共读。
+- 在阿里云OSS中创建一个自己的bucket并获得`AccessKeyId`、`AccessKeyValue`、`bucketName`和`endpoint`，替换掉原来的四项。将权限设置为公共读。
 
-将MySQL数据表创建完毕并插入数据。
-在数据库控制台中执行以下语句：  
+将MySQL数据表创建完毕并插入数据。  
+在**数据库查询控制台**中执行以下语句：  
 
 ```sql
 # 开发环境暂时打开，生产环境应该关闭它
 set global sql_mode=(select replace(@@sql_mode,'ONLY_FULL_GROUP_BY',''));
 ```
+执行完毕之后便可以进行登录操作，否则会报错。
 
-以上内容配置完毕后可以尝试进入项目（http://localhost:9090）。
+小程序端：  
+将自己的微信小程序的`AppID`和`AppSecret`配置到`application.yml`中对应的位置，否则小程序端无法登录。
+
+---
+
+## 项目启动
+
+以上内容配置完毕后可以尝试进入项目（ http://localhost:9090 ）。
+
+注意：以上所有提到的地方都需要认真检查，有步骤没有执行**一定会产生BUG**。      
+如果还产生了其它BUG，可以询问AI。  
+本项目经过实测可以完整运行，包括Web端和小程序端。未发现功能bug（某bug可以通过刷新消除），如果你有发现bug，欢迎提交PR。  
+
+以下内容来自AI生成，仅供参考。
 
 ---
 
