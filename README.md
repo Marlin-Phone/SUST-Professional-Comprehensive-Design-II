@@ -42,7 +42,10 @@ set global sql_mode=(select replace(@@sql_mode,'ONLY_FULL_GROUP_BY',''));
 如果还产生了其它BUG，可以询问AI。  
 本项目经过实测可以完整运行，包括Web端和小程序端。未发现功能bug（某bug可以通过刷新消除），如果你有发现bug，欢迎提交PR。  
 
-以下内容来自AI生成，仅供参考。
+---
+
+> [!WARNING]
+> 以下内容来自**AI生成**，仅供参考。
 
 ---
 
